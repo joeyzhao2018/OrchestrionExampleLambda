@@ -1,0 +1,27 @@
+#!/bin/bash
+
+# Simple debug script to test lambda locally
+# This simulates what happens when Lambda invokes our function
+
+echo "Starting Lambda debug test..."
+
+# Set environment variables that would be present in Lambda
+export AWS_LAMBDA_FUNCTION_NAME="HelloWorldLambdaStack-HelloWorldFunction-test"
+export AWS_LAMBDA_FUNCTION_VERSION="1"
+export AWS_EXECUTION_ENV="AWS_Lambda_go1.x"
+export DD_TRACE_ENABLED="true"
+export DD_SERVICE="lambda-orchestrion"
+export DD_SITE="datadoghq.com"
+export DD_API_KEY="test-key-for-debugging"
+export AWS_LAMBDA_RUNTIME_API="fake-runtime-api"
+
+# Create a fake event to test with
+EVENT='{"requestContext": {"requestId": "test-request-123", "requestTime": "2025-01-27T19:46:30.000Z"}, "httpMethod": "GET", "path": "/test"}'
+
+echo "Event: $EVENT"
+echo ""
+echo "Running instrumented Lambda function..."
+
+# Run the function (if we had a way to invoke it locally)
+echo "This would normally invoke the Lambda function with the test event"
+echo "Check CloudWatch logs in AWS console for actual debugging output"
